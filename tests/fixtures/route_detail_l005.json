@@ -1,0 +1,222 @@
+{
+    "success": true,
+    "message": "result returned successflly!",
+    "data": {
+        "routeId": "5",
+        "routeShortName": "L005",
+        "routeColor": "330033",
+        "departureStop": "TERMINUS ABOUAB AL OULFA",
+        "arrivalStop": "TERMINUS CASA PORT",
+        "price": 5,
+        "frequency": 0,
+        "stopInfos": [
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:TERMINUS ABOUAB AL OULFA",
+                "stopName": "TERMINUS ABOUAB AL OULFA",
+                "departureTime": "15:50:00",
+                "stopSequence": "1",
+                "stopLat": "33.5475154",
+                "stopLon": "-7.7040305"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:TERMINUS RIAD AL OULFA III",
+                "stopName": "TERMINUS RIAD AL OULFA  3",
+                "departureTime": "15:51:00",
+                "stopSequence": "2",
+                "stopLat": "33.54949",
+                "stopLon": "-7.7046528"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:AL WATTASSINE",
+                "stopName": "AL WATTASSINE",
+                "departureTime": "15:52:00",
+                "stopSequence": "3",
+                "stopLat": "33.5520617",
+                "stopLon": "-7.703944"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:TERMINUS RIAD AL OULFA",
+                "stopName": "TERMINUS RIAD AL OULFA",
+                "departureTime": "15:53:00",
+                "stopSequence": "4",
+                "stopLat": "33.5538131",
+                "stopLon": "-7.7009745"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:RESIDENCE RIAD AL OULFA",
+                "stopName": "RESIDENCE RIAD AL OULFA",
+                "departureTime": "15:55:00",
+                "stopSequence": "5",
+                "stopLat": "33.5561403",
+                "stopLon": "-7.697214"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:COMMISSARIAT RIAD AL OULFA",
+                "stopName": "COMMISSARIAT RIAD AL OULFA",
+                "departureTime": "15:57:00",
+                "stopSequence": "6",
+                "stopLat": "33.5588748",
+                "stopLon": "-7.6929197"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:LOTISSEMENT SAKLIA_",
+                "stopName": "LOTISSEMENT SAKLIA",
+                "departureTime": "15:59:00",
+                "stopSequence": "7",
+                "stopLat": "33.5655139",
+                "stopLon": "-7.6939224"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:HAMAM SKOURA_",
+                "stopName": "HAMAM SKOURA",
+                "departureTime": "16:01:00",
+                "stopSequence": "8",
+                "stopLat": "33.5688526",
+                "stopLon": "-7.6894898"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:ROUTE DE SIDI ABDERRAHMANE",
+                "stopName": "ROUTE DE SIDI ABDERRAHMANE",
+                "departureTime": "16:06:00",
+                "stopSequence": "9",
+                "stopLat": "33.5718425",
+                "stopLon": "-7.7001456"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:MOROCCO MALL",
+                "stopName": "MOROCCO MALL",
+                "departureTime": "16:08:00",
+                "stopSequence": "10",
+                "stopLat": "33.5803015",
+                "stopLon": "-7.7031222"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:SINDIBAD",
+                "stopName": "SINDIBAD",
+                "departureTime": "16:10:00",
+                "stopSequence": "11",
+                "stopLat": "33.5825224",
+                "stopLon": "-7.6987711"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:ACCES PLAGE N13",
+                "stopName": "ACCES PLAGE N\u00b013",
+                "departureTime": "16:13:00",
+                "stopSequence": "12",
+                "stopLat": "33.5844634",
+                "stopLon": "-7.6897968"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:Boulevard L'Ocean Atlantique",
+                "stopName": "Boulevard L Ocean Atlantique",
+                "departureTime": "16:15:00",
+                "stopSequence": "13",
+                "stopLat": "33.5873755",
+                "stopLon": "-7.6846004"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:AIN DIAB",
+                "stopName": "AIN DIAB",
+                "departureTime": "16:19:00",
+                "stopSequence": "14",
+                "stopLat": "33.591935",
+                "stopLon": "-7.6762703"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:CINEMA MEGARAMA",
+                "stopName": "CINEMA MEGARAMA",
+                "departureTime": "16:21:00",
+                "stopSequence": "15",
+                "stopLat": "33.5948645",
+                "stopLon": "-7.6698791"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:PLAGE LALLA MERIEM",
+                "stopName": "PLAGE LALLA MERIEM",
+                "departureTime": "16:26:00",
+                "stopSequence": "16",
+                "stopLat": "33.6032121",
+                "stopLon": "-7.6598986"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:PHARE EL HANK",
+                "stopName": "PHARE EL HANK",
+                "departureTime": "16:28:00",
+                "stopSequence": "17",
+                "stopLat": "33.6066253",
+                "stopLon": "-7.6512897"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:PROMENADE MARITIME",
+                "stopName": "PROMENADE MARITIME",
+                "departureTime": "16:32:00",
+                "stopSequence": "18",
+                "stopLat": "33.6035983",
+                "stopLon": "-7.6416573"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:DERB LOUBILA",
+                "stopName": "QUARTIER LOUBILA",
+                "departureTime": "16:33:00",
+                "stopSequence": "19",
+                "stopLat": "33.6044778",
+                "stopLon": "-7.6368941"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:MOSQUEE HASSAN II",
+                "stopName": "MOSQUEE HASSAN  2",
+                "departureTime": "16:37:00",
+                "stopSequence": "20",
+                "stopLat": "33.6054128",
+                "stopLon": "-7.6295007"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:MARINA CASA",
+                "stopName": "MARINA",
+                "departureTime": "16:41:00",
+                "stopSequence": "21",
+                "stopLat": "33.6058173",
+                "stopLon": "-7.6209021"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:MOSQUEE OULD EL HAMRA",
+                "stopName": "MOSQUEE OULD EL HAMRA",
+                "departureTime": "16:43:00",
+                "stopSequence": "22",
+                "stopLat": "33.6026473",
+                "stopLon": "-7.6185491"
+            },
+            {
+                "tripId": "20260510-D908-48629-8546",
+                "stopId": "0:TERMINUS CASA PORT 2",
+                "stopName": "TERMINUS CASA PORT",
+                "departureTime": "16:47:00",
+                "stopSequence": "23",
+                "stopLat": "33.5999237",
+                "stopLon": "-7.6142458"
+            }
+        ]
+    }
+}
