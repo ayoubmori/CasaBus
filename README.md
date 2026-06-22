@@ -1,85 +1,23 @@
-# Casabus Casablanca Scraper
+# Casabus Casablanca Scraper 🚌🇲🇦
 
-A clean, structured, and maintainable Python project for scraping **Casablanca bus line data** from the Casabus / Alsa Casablanca APIs.
+A Python package and command-line tool for scraping, normalizing, and exporting public transit data for the Casabus (Alsa) network in Casablanca, Morocco.
 
-This refactor focuses only on the **Casablanca** network and turns the original collection of exploratory scripts into a small production-ready package with:
-
-- clear package structure
-- reusable API client layer
-- parsing and transformation services
-- configurable settings
-- CLI entry points
-- tests and fixtures
-- sample data and output directories
-
----
+This project interacts directly with the public APIs to fetch route details, geographic polylines, stops, and schedules, converting raw data into a stable, highly readable JSON format suitable for downstream applications, data analysis, or mapping.
 
 ## Features
 
-- Fetch all known Casablanca route details from the public API
-- Normalize route data into a stable JSON schema
-- Deduplicate and order stops by stop sequence
-- Encode route geometry as a polyline
-- Reconstruct trips from `stopInfos` when available
-- Optionally try the legacy grouped schedule endpoint and gracefully fall back if unavailable
-- Export clean JSON snapshots for downstream apps
-- Run from a CLI or import as a Python package
+* **Comprehensive Route Extraction:** Fetches all known Casablanca bus route details from the public API.
+* **Data Normalization:** Converts raw API responses into a standardized, easy-to-use JSON schema.
+* **Geographic Polylines:** Encodes route geometry to accurately map bus paths.
+* **Smart Stop Deduplication:** Automatically deduplicates and orders bus stops by their official sequence.
+* **Trip Reconstruction:** Builds accurate trip schedules using a dual-strategy approach:
+  * Attempts to fetch grouped timetables from the legacy schedule endpoint.
+  * Gracefully falls back to inferring start and end times from raw stop data if the schedule API is unavailable.
+* **CLI & Package Interface:** Run scraping jobs directly from your terminal or import the modules into your own Python applications.
 
----
+## Output Schema
 
-## Project structure
-
-```text
-casabus-casablanca-refactor/
-├── README.md
-├── pyproject.toml
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── Makefile
-├── data/
-│   ├── examples/
-│   │   ├── casablanca_bus_snapshot.json
-│   │   └── gare_casa_port_schedule.json
-│   └── output/
-├── scripts/
-│   ├── fetch_all_routes.py
-│   └── build_from_fixture.py
-├── src/
-│   └── casabus_casablanca/
-│       ├── __init__.py
-│       ├── cli.py
-│       ├── config.py
-│       ├── constants.py
-│       ├── exceptions.py
-│       ├── logging_config.py
-│       ├── models.py
-│       ├── clients/
-│       │   ├── __init__.py
-│       │   └── casabus_api.py
-│       ├── parsers/
-│       │   ├── __init__.py
-│       │   └── route_parser.py
-│       ├── services/
-│       │   ├── __init__.py
-│       │   ├── exporter.py
-│       │   └── scraper.py
-│       └── utils/
-│           ├── __init__.py
-│           └── files.py
-└── tests/
-    ├── fixtures/
-    │   └── route_detail_l005.json
-    ├── conftest.py
-    ├── test_route_parser.py
-    └── test_scraper_service.py
-```
-
----
-
-## Output schema
-
-The project exports data in this format:
+The scraper exports a clean snapshot of the transit network in the following format:
 
 ```json
 {
@@ -108,158 +46,105 @@ The project exports data in this format:
     }
   }
 }
-```
 
----
+```
 
 ## Installation
 
-### 1. Create a virtual environment
+**1. Clone the repository and navigate to the directory:**
+
+```bash
+git clone [https://github.com/yourusername/casabus-casablanca-scraper.git](https://github.com/yourusername/casabus-casablanca-scraper.git)
+cd casabus-casablanca-scraper
+
+```
+
+**2. Create and activate a virtual environment:**
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate  # On Windows use: .venv\Scripts\activate
+
 ```
 
-### 2. Install dependencies
+**3. Install the package and dependencies:**
 
 ```bash
 pip install -r requirements.txt
+# Or install in editable mode:
+# pip install -e .
+
 ```
-
-Or:
-
-```bash
-pip install -e .
-```
-
----
 
 ## Configuration
 
-Copy `.env.example` if you want to manage environment variables externally.
-
-Available settings:
+The project uses environment variables for configuration. Copy `.env.example` to `.env` to customize your settings.
 
 | Variable | Default | Description |
-|---|---:|---|
+| --- | --- | --- |
 | `CASABUS_BASE_URL` | `https://api.alsaalbaida.ma/api` | Base API URL |
-| `CASABUS_ROUTE_DETAIL_ENDPOINT` | `Routes/routedetail` | Route detail endpoint |
-| `CASABUS_SCHEDULE_ENDPOINT` | `Horaires/getGroupedHoraireCalendar` | Legacy grouped schedule endpoint |
-| `CASABUS_TIMEOUT_SECONDS` | `20` | HTTP timeout |
-| `CASABUS_REQUEST_DELAY_SECONDS` | `0.2` | Delay between route requests |
-| `CASABUS_OUTPUT_DIR` | `data/output` | Output directory |
-| `CASABUS_INCLUDE_SCHEDULES` | `true` | Try schedule endpoint before fallback |
-| `CASABUS_LOG_LEVEL` | `INFO` | Logging level |
+| `CASABUS_ROUTE_DETAIL_ENDPOINT` | `Routes/routedetail` | Endpoint for route details |
+| `CASABUS_SCHEDULE_ENDPOINT` | `Horaires/getGroupedHoraireCalendar` | Endpoint for schedule retrieval |
+| `CASABUS_TIMEOUT_SECONDS` | `20` | HTTP request timeout |
+| `CASABUS_REQUEST_DELAY_SECONDS` | `0.2` | Rate-limiting delay between requests |
+| `CASABUS_OUTPUT_DIR` | `data/output` | Default directory for JSON exports |
+| `CASABUS_INCLUDE_SCHEDULES` | `true` | Try schedule endpoint before using fallback |
+| `CASABUS_LOG_LEVEL` | `INFO` | Console logging level |
 
----
+## Usage (CLI)
 
-## Usage
+The package comes with a built-in Command Line Interface for quick execution.
 
-### Fetch all Casablanca routes
+**Fetch all Casablanca routes (Default behavior):**
 
 ```bash
 python -m casabus_casablanca.cli fetch-all
+
 ```
 
-Custom output path:
+**Fetch all routes and export to a specific custom path:**
 
 ```bash
-python -m casabus_casablanca.cli fetch-all \
-  --output data/output/casablanca_bus_lines.json
+python -m casabus_casablanca.cli fetch-all --output data/output/casablanca_bus_lines.json
+
 ```
 
-Disable legacy schedule lookup and use route-detail fallback only:
+**Disable legacy schedule lookup (use route-detail fallback only):**
 
 ```bash
 python -m casabus_casablanca.cli fetch-all --no-schedules
+
 ```
 
-### Fetch a single route
+**Fetch a single specific route by ID:**
 
 ```bash
 python -m casabus_casablanca.cli fetch-route --route-id 5
+
 ```
 
-### Build normalized output from a saved raw route-details file
+**Build normalized JSON from a locally saved raw API response (useful for testing):**
 
 ```bash
 python -m casabus_casablanca.cli build-from-fixture \
   --input tests/fixtures/route_detail_l005.json \
   --output data/output/l005.json
+
 ```
 
----
+## Development & Testing
 
-## Design notes
-
-### Why this refactor is better
-
-The original repository mixed:
-
-- exploratory scripts
-- one-off converters
-- hard-coded paths
-- duplicated request logic
-- network code tightly coupled to export logic
-
-This refactor separates concerns into layers:
-
-- **client layer** for API communication
-- **parser layer** for normalization and transformation
-- **service layer** for orchestration
-- **CLI layer** for execution
-- **tests** for confidence and future changes
-
-### Schedule strategy
-
-The project supports two trip-building strategies:
-
-1. **Legacy schedule endpoint**: attempts grouped timetable retrieval when available
-2. **Fallback reconstruction**: groups `stopInfos` by `tripId` and infers trip start/end from the first and last stop
-
-This makes the scraper more resilient if the older schedule endpoint changes or becomes unavailable.
-
----
-
-## Development
-
-Run tests:
+This project uses `pytest` for testing. To run the test suite:
 
 ```bash
 pytest
+
 ```
 
-Format and lint are intentionally not enforced by extra tooling here to keep the project lightweight, but the codebase is structured to easily add:
+Sample data is included in `data/examples/` and test fixtures can be found in `tests/fixtures/` to help you understand the API response structures without hitting the live endpoints.
 
-- `ruff`
-- `black`
-- `mypy`
-- GitHub Actions CI
 
 ---
 
-## Sample data included
+*Disclaimer: This tool is intended for educational and research purposes. Please ensure your usage complies with the terms of service of the target APIs.*
 
-- `data/examples/casablanca_bus_snapshot.json`: snapshot based on your current exported Casablanca data
-- `data/examples/gare_casa_port_schedule.json`: example station schedule file from your original project
-- `tests/fixtures/route_detail_l005.json`: route detail fixture for tests
-
----
-
-## Suggested next improvements
-
-If you want to extend this project later, the next best steps are:
-
-1. add automatic route discovery instead of relying on the known route ID list
-2. add retry / backoff policies with circuit breaking
-3. add structured logging to JSON for jobs or pipelines
-4. expose a FastAPI service for downstream apps
-5. add CI and release automation
-6. store snapshots with timestamps for historical comparison
-
----
-
-## License
-
-Use the license that matches your intended distribution model. No license file was added automatically because that decision should come from you.
